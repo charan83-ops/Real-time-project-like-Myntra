@@ -1,15 +1,17 @@
 import { Platform } from 'react-native';
 
-// Set up the local IP address for the Express server.
-// In Android Emulators, 10.0.2.2 points to the developer machine's localhost.
-// In iOS Simulator, 127.0.0.1 or localhost works.
-// For physical devices, replace with your local computer's IP address (e.g. 192.168.1.50).
-const LOCAL_HOST_IP = '10.0.2.2'; // Replace with local machine IP for physical device testing
-const BASE_URL = Platform.select({
-  android: `http://${LOCAL_HOST_IP}:5000/api/notifications`,
-  ios: `http://localhost:5000/api/notifications`,
-  default: `http://localhost:5000/api/notifications`,
+// Configured host url for live deployment (e.g., 'https://myntra-clone-backend.onrender.com')
+// Set this to your deployed Render backend URL after deploying.
+const DEPLOYED_BACKEND_URL = '';
+
+const LOCAL_HOST_IP = '10.0.2.2';
+const BACKEND_HOST = DEPLOYED_BACKEND_URL || Platform.select({
+  android: `http://${LOCAL_HOST_IP}:5000`,
+  ios: `http://localhost:5000`,
+  default: `http://localhost:5000`,
 });
+
+const BASE_URL = `${BACKEND_HOST}/api/notifications`;
 
 /**
  * Register Expo push token with the Express backend
@@ -111,11 +113,7 @@ export async function updateNotificationPreferences(preferences: Record<string, 
   }
 }
 
-const THEME_BASE_URL = Platform.select({
-  android: `http://${LOCAL_HOST_IP}:5000/api/theme`,
-  ios: `http://localhost:5000/api/theme`,
-  default: `http://localhost:5000/api/theme`,
-});
+const THEME_BASE_URL = `${BACKEND_HOST}/api/theme`;
 
 /**
  * Retrieve user's theme selection from backend
@@ -168,11 +166,7 @@ export async function updateThemePreference(themeMode: 'light' | 'dark' | 'syste
   }
 }
 
-const ORDERS_BASE_URL = Platform.select({
-  android: `http://${LOCAL_HOST_IP}:5000/api/orders`,
-  ios: `http://localhost:5000/api/orders`,
-  default: `http://localhost:5000/api/orders`,
-});
+const ORDERS_BASE_URL = `${BACKEND_HOST}/api/orders`;
 
 /**
  * Retrieve user's order history with filters, sorting, and pagination
