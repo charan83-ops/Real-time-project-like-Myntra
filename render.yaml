@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: myntra-clone-backend
+    env: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false # Render will prompt the user to input their MongoDB connection string during deployment
+      - key: WEBHOOK_SECRET
+        generateValue: true # Generates a random secret key automatically
