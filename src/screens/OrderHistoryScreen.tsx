@@ -12,7 +12,7 @@ import {
   StatusBar
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import { getOrders } from '../utils/api';
+import { getOrders, BACKEND_HOST } from '../utils/api';
 
 interface OrderItem {
   _id: string;
@@ -102,22 +102,13 @@ export const OrderHistoryScreen = ({ onSelectOrder }: OrderHistoryScreenProps) =
   const triggerDbSeed = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch('http://10.0.2.2:5000/api/orders/seed');
+      const response = await fetch(`${BACKEND_HOST}/api/orders/seed`);
       const data = await response.json();
       if (data.success) {
         fetchOrders(1, false);
       }
     } catch (e) {
-      // Fallback for iOS
-      try {
-        const response = await fetch('http://localhost:5000/api/orders/seed');
-        const data = await response.json();
-        if (data.success) {
-          fetchOrders(1, false);
-        }
-      } catch (err) {
-        console.error('Failed to seed orders:', err);
-      }
+      console.error('Failed to seed orders:', e);
     }
   };
 

@@ -11,7 +11,7 @@ import {
   SafeAreaView,
   StatusBar
 } from 'react-native';
-import { getNotificationPreferences, updateNotificationPreferences } from '../utils/api';
+import { getNotificationPreferences, updateNotificationPreferences, BACKEND_HOST } from '../utils/api';
 
 interface PreferenceCategories {
   order_confirmation: boolean;
@@ -75,7 +75,7 @@ export const ProfileSettingsScreen = () => {
     try {
       // Static mock user ID matching backend default fallback
       const mockUserId = "64b8fb492fd3714dfb074a3f";
-      const response = await fetch(`http://10.0.2.2:5000/api/notifications/send-test`, {
+      const response = await fetch(`${BACKEND_HOST}/api/notifications/send-test`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -97,25 +97,7 @@ export const ProfileSettingsScreen = () => {
         throw new Error(data.message || 'Trigger failed');
       }
     } catch (err) {
-      // Fallback for iOS simulator localhost connection
-      try {
-        const response = await fetch(`http://localhost:5000/api/notifications/send-test`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            userId: "64b8fb492fd3714dfb074a3f",
-            type,
-            title,
-            body,
-            data: { screen: 'OrderDetails' }
-          })
-        });
-        const data = await response.json();
-        if (data.success && data.result.reason !== 'preference_disabled') {
-          Alert.alert('Success', 'Push notification triggered successfully!');
-          return;
-        }
-      } catch (e) {}
+      console.error('Trigger notification error:', err);
       Alert.alert('Connection Error', 'Could not contact server to trigger push notification.');
     }
   };

@@ -5,7 +5,7 @@ import { Platform } from 'react-native';
 const DEPLOYED_BACKEND_URL = '';
 
 const LOCAL_HOST_IP = '10.0.2.2';
-const BACKEND_HOST = DEPLOYED_BACKEND_URL || Platform.select({
+export const BACKEND_HOST = DEPLOYED_BACKEND_URL || Platform.select({
   android: `http://${LOCAL_HOST_IP}:5000`,
   ios: `http://localhost:5000`,
   default: `http://localhost:5000`,
