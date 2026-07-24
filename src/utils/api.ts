@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 
 // Configured host url for live deployment (e.g., 'https://myntra-clone-backend.onrender.com')
 // Set this to your deployed Render backend URL after deploying.
-const DEPLOYED_BACKEND_URL = '';
+const DEPLOYED_BACKEND_URL = 'https://real-time-project-like-myntra-1.onrender.com';
 
 const LOCAL_HOST_IP = '10.0.2.2';
 export const BACKEND_HOST = DEPLOYED_BACKEND_URL || Platform.select({
